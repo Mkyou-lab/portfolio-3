@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Olamide Portfolio</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-bg">
+            <div class="login-shape shape-1"></div>
+            <div class="login-shape shape-2"></div>
+            <div class="login-shape shape-3"></div>
+        </div>
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <span class="logo-bracket">&lt;</span>
+                    <span class="logo-text">Admin</span>
+                    <span class="logo-bracket">/&gt;</span>
+                </div>
+                <h2>Welcome Back</h2>
+                <p>Sign in to manage your portfolio</p>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="login-field">
+                    <div class="field-icon"><i class="fas fa-envelope"></i></div>
+                    <input type="email" id="loginEmail" placeholder="Email address" required>
+                </div>
+                <div class="login-field">
+                    <div class="field-icon"><i class="fas fa-lock"></i></div>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="button" class="toggle-password" id="togglePassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <div class="login-error" id="loginError"></div>
+                <button type="submit" class="login-btn">
+                    <span>Sign In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <a href="index.html" class="back-to-site">
+                <i class="fas fa-arrow-left"></i>
+                Back to Portfolio
+            </a>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div class="admin-dashboard" id="adminDashboard" style="display:none;">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <span class="logo-bracket">&lt;</span>
+                    <span class="logo-text">Olamide</span>
+                    <span class="logo-bracket">/&gt;</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">MAIN</span>
+                    <a href="#" class="sidebar-link active" data-page="dashboard">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="projects">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Projects</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="messages">
+                        <i class="fas fa-envelope"></i>
+                        <span>Messages</span>
+                        <span class="badge" id="msgBadge">0</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">SETTINGS</span>
+                    <a href="#" class="sidebar-link" data-page="profile">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-link">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span>View Site</span>
+                </a>
+                <a href="#" class="sidebar-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="topbar-btn" id="adminThemeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="notification-bell" id="notifBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notif-dot" id="notifDot"></span>
+                    </div>
+                    <div class="admin-profile">
+                        <div class="admin-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="admin-info">
+                            <span class="admin-name">Olamide</span>
+                            <span class="admin-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <div class="page-content">
+                
+                <!-- DASHBOARD PAGE -->
+                <div class="page active" id="page-dashboard">
+                    <div class="page-header">
+                        <h1>Dashboard</h1>
+                        <p>Welcome back, Olamide! Here's your overview.</p>
+                    </div>
+
+                    <!-- STAT CARDS -->
+                    <div class="stat-cards">
+                        <div class="stat-card gradient-purple">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="stat-card-info">
+                                <h3 id="totalProjects">0</h3>
+                                <p>Total Projects</p>
+                            </div>
+                            <div class="stat-card-trend up">
+                                <i class="fas fa-arrow-up"></i> 12%
+                            </div>
+                        </div>
+                        <div class="stat-card gradient-blue">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="stat-card-info">
+                                <h3 id="totalMessages">0</h3>
+                                <p>Messages</p>
+                            </div>
+                            <div class="stat-card-trend up">
+                                <i class="fas fa-arrow-up"></i> 8%
+                            </div>
+                        </div>
+                        <div class="stat-card gradient-green">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-card-info">
+                                <h3 id="totalViews">1,247</h3>
+                                <p>Profile Views</p>
+                            </div>
+                            <div class="stat-card-trend up">
+                                <i class="fas fa-arrow-up"></i> 24%
+                            </div>
+                        </div>
+                        <div class="stat-card gradient-orange">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-card-info">
+                                <h3>5.0</h3>
+                                <p>Avg Rating</p>
+                            </div>
+                            <div class="stat-card-trend up">
+                                <i class="fas fa-arrow-up"></i> 100%
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RECENT ACTIVITY -->
+                    <div class="dashboard-grid">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fas fa-clock"></i> Recent Messages</h3>
+                                <a href="#" class="dash-link" onclick="switchPage('messages')">View All</a>
+                            </div>
+                            <div class="recent-messages" id="recentMessages">
+                                <div class="empty-state small">
+                                    <i class="fas fa-inbox"></i>
+                                    <p>No messages yet</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fas fa-chart-bar"></i> Quick Stats</h3>
+                            </div>
+                            <div class="quick-stats">
+                                <div class="quick-stat-item">
+                                    <div class="quick-stat-bar">
+                                        <div class="quick-stat-fill" style="width:85%;background:var(--admin-primary)"></div>
+                                    </div>
+                                    <div class="quick-stat-info">
+                                        <span>Web Design</span>
+                                        <strong>85%</strong>
+                                    </div>
+                                </div>
+                                <div class="quick-stat-item">
+                                    <div class="quick-stat-bar">
+                                        <div class="quick-stat-fill" style="width:72%;background:var(--admin-success)"></div>
+                                    </div>
+                                    <div class="quick-stat-info">
+                                        <span>UI/UX</span>
+                                        <strong>72%</strong>
+                                    </div>
+                                </div>
+                                <div class="quick-stat-item">
+                                    <div class="quick-stat-bar">
+                                        <div class="quick-stat-fill" style="width:60%;background:var(--admin-warning)"></div>
+                                    </div>
+                                    <div class="quick-stat-info">
+                                        <span>Branding</span>
+                                        <strong>60%</strong>
+                                    </div>
+                                </div>
+                                <div class="quick-stat-item">
+                                    <div class="quick-stat-bar">
+                                        <div class="quick-stat-fill" style="width:45%;background:var(--admin-danger)"></div>
+                                    </div>
+                                    <div class="quick-stat-info">
+                                        <span>Mobile</span>
+                                        <strong>45%</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECTS PAGE -->
+                <div class="page" id="page-projects">
+                    <div class="page-header">
+                        <div>
+                            <h1>Projects</h1>
+                            <p>Manage your portfolio projects</p>
+                        </div>
+                        <button class="add-btn" id="addProjectBtn">
+                            <i class="fas fa-plus"></i>
+                            <span>Add Project</span>
+                        </button>
+                    </div>
+                    <div class="projects-table-wrap">
+                        <table class="admin-table" id="projectsTable">
+                            <thead>
+                                <tr>
+                                    <th>Project</th>
+                                    <th>Category</th>
+                                    <th>Tags</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projectsBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ADD/EDIT PROJECT MODAL -->
+                <div class="admin-modal" id="projectFormModal">
+                    <div class="admin-modal-content">
+                        <div class="admin-modal-header">
+                            <h3 id="projectFormTitle">Add Project</h3>
+                            <button class="modal-close-btn" id="closeProjectForm">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <form id="projectForm" class="admin-form">
+                            <input type="hidden" id="projectId">
+                            <div class="form-group">
+                                <label>Project Title</label>
+                                <input type="text" id="projectTitle" placeholder="Enter project title" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select id="projectCategory" required>
+                                        <option value="">Select category</option>
+                                        <option value="web">Web Design</option>
+                                        <option value="ui">UI/UX</option>
+                                        <option value="branding">Branding</option>
+                                        <option value="mobile">Mobile</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Project Link</label>
+                                    <input type="url" id="projectLink" placeholder="https://...">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="projectDescription" rows="4" placeholder="Describe your project..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Tags (comma separated)</label>
+                                <input type="text" id="projectTags" placeholder="HTML, CSS, JavaScript">
+                            </div>
+                            <div class="form-group">
+                                <label>Project Image</label>
+                                <div class="image-upload" id="imageUploadArea">
+                                    <input type="file" id="projectImageFile" accept="image/*" hidden>
+                                    <div class="upload-placeholder" id="uploadPlaceholder">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Click to upload image</span>
+                                        <small>JPG, PNG, GIF (Max 5MB)</small>
+                                    </div>
+                                    <img id="imagePreview" class="image-preview" style="display:none;">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-cancel" id="cancelProject">Cancel</button>
+                                <button type="submit" class="btn-save">
+                                    <i class="fas fa-save"></i>
+                                    <span>Save Project</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- MESSAGES PAGE -->
+                <div class="page" id="page-messages">
+                    <div class="page-header">
+                        <div>
+                            <h1>Messages</h1>
+                            <p>Messages from your contact form</p>
+                        </div>
+                        <button class="add-btn danger" id="clearMessagesBtn">
+                            <i class="fas fa-trash"></i>
+                            <span>Clear All</span>
+                        </button>
+                    </div>
+                    <div class="messages-list" id="messagesList">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <h3>No Messages</h3>
+                            <p>Messages from your contact form will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MESSAGE DETAIL MODAL -->
+                <div class="admin-modal" id="messageDetailModal">
+                    <div class="admin-modal-content">
+                        <div class="admin-modal-header">
+                            <h3>Message Detail</h3>
+                            <button class="modal-close-btn" id="closeMessageDetail">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="message-detail" id="messageDetailContent">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROFILE PAGE -->
+                <div class="page" id="page-profile">
+                    <div class="page-header">
+                        <h1>Profile Settings</h1>
+                        <p>Update your portfolio information</p>
+                    </div>
+                    <div class="profile-card">
+                        <form id="profileForm" class="admin-form">
+                            <div class="profile-avatar-section">
+                                <div class="profile-avatar-large">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h3>Olamide</h3>
+                                    <p>Creative Designer & Developer</p>
+                                </div>
+                            </div>
+                            <div class="form-divider"></div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="profileName" value="Olamide">
+                                </div>
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input type="text" id="profileTitle" value="Creative Designer & Developer">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="profileEmail" value="olamidejubrilofficial@gmail.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" id="profileLocation" value="Nigeria">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Bio</label>
+                                <textarea id="profileBio" rows="4">I'm a creative professional with a passion for designing beautiful, functional digital experiences.</textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save">
+                                    <i class="fas fa-save"></i>
+                                    <span>Save Changes</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SETTINGS PAGE -->
+                <div class="page" id="page-settings">
+                    <div class="page-header">
+                        <h1>Settings</h1>
+                        <p>Manage your account settings</p>
+                    </div>
+                    <div class="settings-card">
+                        <h3><i class="fas fa-lock"></i> Change Password</h3>
+                        <form id="passwordForm" class="admin-form">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" id="currentPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" id="newPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm New Password</label>
+                                <input type="password" id="confirmPassword" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save">
+                                    <i class="fas fa-key"></i>
+                                    <span>Update Password</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="settings-card">
+                        <h3><i class="fas fa-envelope"></i> Change Email</h3>
+                        <form id="emailForm" class="admin-form">
+                            <div class="form-group">
+                                <label>New Email Address</label>
+                                <input type="email" id="newEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm Password</label>
+                                <input type="password" id="emailConfirmPassword" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save">
+                                    <i class="fas fa-save"></i>
+                                    <span>Update Email</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="settings-card danger-zone">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+                        <p>Reset all portfolio data to defaults. This cannot be undone.</p>
+                        <button class="btn-danger" id="resetDataBtn">
+                            <i class="fas fa-redo"></i>
+                            <span>Reset All Data</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
